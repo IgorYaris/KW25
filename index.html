@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwiatowe Inspiracje - Kwiaciarnia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" xintegrity="sha512-ieoM8zV9Lq48QjU3oO2sFv70H3tA4J58b1QJm+I6TzF5fT5zHqB1pS7Zp0q5B6J4dC2O2a4lA+w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* CSS DLA CAŁEJ STRONY (ZE STYLAMI CHATBOTA) */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+        :root {
+            --primary-color: #5d6d5d;
+            --secondary-color: #f0f0e0;
+            --text-color: #333;
+            --accent-color: #a87d60;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --header-scroll-bg: rgba(255, 255, 255, 0.9);
+            --calendar-border-color: #ccc;
+            --calendar-day-bg: #fff;
+            --calendar-weekend-bg: #f9f9f9;
+            --calendar-today-bg: #e0e0e0;
+            --calendar-special-bg: #a87d60;
+            --calendar-special-text: #fff;
+        }
+
+        body.dark-mode {
+            --primary-color: #a8b9a8;
+            --secondary-color: #2c3e2e;
+            --text-color: #e0e0e0;
+            --accent-color: #d1a986;
+            --header-bg: rgba(44, 62, 46, 0.8);
+            --header-scroll-bg: rgba(44, 62, 46, 0.9);
+            background-color: #1e2a1e;
+            --calendar-border-color: #555;
+            --calendar-day-bg: #334a34;
+            --calendar-weekend-bg: #2e4430;
+            --calendar-today-bg: #445c45;
+            --calendar-special-bg: #d1a986;
+            --calendar-special-text: #2c3e2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+            line-height: 1.6;
+            transition: background-color 0.5s ease;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            background: var(--header-bg);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .nav {
+            display: flex;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-left: 2rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Nowa sekcja hero */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1544485121-1402324e93d8?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover;
+            animation: zoomOut 20s infinite;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--secondary-color), rgba(255, 255, 255, 0));
+        }
+        body.dark-mode .hero::after {
+            background: linear-gradient(to top, #1e2a1e, rgba(255, 255, 255, 0));
+        }
+
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .cta-button {
+            padding: 1rem 2.5rem;
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        body.dark-mode .cta-button {
+            color: #1e2a1e;
+        }
+
+        .cta-button:hover {
+            background-color: #8c6a50;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        body.dark-mode .cta-button:hover {
+            background-color: #c0916e;
+        }
+
+        @keyframes zoomOut {
+            0% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .section {
+            padding: 8rem 5%;
+            text-align: center;
+            background-color: var(--secondary-color);
+            transition: background-color 0.5s ease;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .section-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .gallery-section {
+            background: #fdfdfd;
+        }
+        
+        body.dark-mode .gallery-section {
+            background-color: #2c3e2e;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: filter 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            filter: brightness(0.8);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .contact-info {
+            font-size: 1.1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info p {
+            margin: 0.5rem 0;
+        }
+
+        .footer {
+            padding: 2rem;
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+        }
+
+        /* Sekcja Wyszukiwarki Prezentów */
+        .gift-finder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 5%;
+            background-color: #fdfdfd;
+        }
+        
+        body.dark-mode .gift-finder {
+            background-color: #2c3e2e;
+        }
+
+        .finder-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .finder-button {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .finder-button:hover, .finder-button.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .finder-result {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 600px;
+            margin-top: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .finder-result.show {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .finder-result img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .finder-result h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .finder-result p {
+            font-size: 1rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* Zaawansowane style dla stopki */
+        .footer {
+            padding: 4rem 5%;
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* NOWA SEKACJA KONTAKTOWA */
+        .contact-section {
+            padding: 8rem 5%;
+            background-color: var(--secondary-color);
+            transition: background-color 0.5s ease;
+        }
+
+        body.dark-mode .contact-section {
+            background-color: #263828;
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #fff;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        body.dark-mode .contact-container {
+             background-color: #334a34;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-info-wrapper {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: #ffffff;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: left;
+        }
+        
+        .contact-info-wrapper h3 {
+             font-family: var(--font-heading);
+             font-size: 1.8rem;
+             margin-bottom: 0.5rem;
+        }
+        
+        .contact-info-wrapper p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .contact-info-wrapper a {
+            color: #fff;
+            text-decoration: underline;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-info-wrapper a:hover {
+            color: var(--secondary-color);
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-details div {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1rem;
+        }
+
+        .contact-details svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #d1d5db;
+        }
+        
+        .contact-form-wrapper {
+             padding: 2.5rem;
+        }
+        
+        .contact-form-wrapper h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 0; /* Usunięcie podwójnego marginesu */
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.75rem;
+            background-color: #f9fafb;
+            color: var(--text-color);
+            transition: all 0.3s ease-in-out;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea,
+        body.dark-mode .form-group select {
+            background-color: #3e503e;
+            border-color: #555;
+            color: var(--text-color);
+        }
+
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(93, 109, 93, 0.25);
+        }
+        
+        body.dark-mode .form-group input:focus,
+        body.dark-mode .form-group textarea:focus,
+        body.dark-mode .form-group select:focus {
+            box-shadow: 0 0 0 3px rgba(168, 185, 168, 0.25);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .submit-button:hover {
+            background-color: #4b5f4b;
+            transform: translateY(-2px);
+        }
+        
+        body.dark-mode .submit-button {
+            background-color: var(--primary-color);
+        }
+        
+        body.dark-mode .submit-button:hover {
+            background-color: #92a292;
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .form-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            opacity: 1;
+        }
+        body.dark-mode .form-message.success {
+            background-color: #3e5f4d;
+            color: #a8d6b9;
+        }
+        .form-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            opacity: 1;
+        }
+        body.dark-mode .form-message.error {
+            background-color: #5f3e4e;
+            color: #d6a8b9;
+        }
+
+        /* --- Kalendarz --- */
+        .calendar-section {
+            padding: 8rem 5%;
+            text-align: center;
+            background-color: #f8f8f8;
+            transition: background-color 0.5s ease;
+        }
+        body.dark-mode .calendar-section {
+            background-color: #263828;
+        }
+        .calendar-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid var(--calendar-border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-color: var(--calendar-day-bg);
+            transition: background-color 0.5s ease;
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        .calendar-header button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.2s ease;
+        }
+        .calendar-header button:hover {
+            transform: scale(1.2);
+        }
+        .calendar-header h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        .calendar-days-of-week {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            padding: 0.5rem 0;
+            font-weight: 600;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--calendar-border-color);
+        }
+        .calendar-days-of-week span {
+            text-align: center;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background-color: var(--calendar-border-color);
+        }
+        .calendar-day {
+            background-color: var(--calendar-day-bg);
+            padding: 1rem 0;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-radius: 0;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            position: relative;
+            text-align: left;
+        }
+        .calendar-day:hover {
+            background-color: #e0e0e0;
+            transform: scale(1.02);
+            z-index: 1;
+        }
+        body.dark-mode .calendar-day:hover {
+            background-color: #445c45;
+        }
+        .calendar-day.weekend {
+            background-color: var(--calendar-weekend-bg);
+        }
+        .calendar-day.today {
+            background-color: var(--calendar-today-bg);
+            border: 2px solid var(--accent-color);
+        }
+        .calendar-day.special-occasion {
+            background-color: var(--calendar-special-bg);
+            color: var(--calendar-special-text);
+            font-weight: 600;
+        }
+        .calendar-day.special-occasion .day-number, .calendar-day.special-occasion .occasion-label {
+             color: var(--calendar-special-text);
+        }
+        .day-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 0.5rem;
+            color: var(--text-color);
+        }
+        .occasion-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0 0.5rem;
+            line-height: 1.2;
+        }
+        .empty-day {
+            background-color: transparent;
+            cursor: default;
+        }
+        
+        /* Modal dla okazji */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: background-color 0.5s ease;
+        }
+        body.dark-mode .modal-content {
+            background-color: #2e4430;
+        }
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+        .modal-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .modal-date {
+            font-size: 1rem;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Style dla Chatbota --- */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1100;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .chatbot-toggle:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .chatbot-window {
+            width: 350px;
+            height: 450px;
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+            opacity: 0;
+        }
+
+        .chatbot-window.open {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        body.dark-mode .chatbot-window {
+            background-color: #385139;
+            border: 1px solid #5d6d5d;
+        }
+
+        .chatbot-header {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            font-family: var(--font-body);
+            font-weight: 500;
+        }
+
+        #chatbot-close {
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.2s ease;
+        }
+        #chatbot-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            padding: 0.7rem;
+            border-radius: 15px;
+            max-width: 80%;
+            line-height: 1.4;
+            font-size: 0.95rem;
+        }
+
+        .message.bot {
+            background-color: var(--primary-color);
+            color: #fff;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        /* Wskaźnik pisania */
+        .typing-indicator {
+            align-self: flex-start;
+            background-color: #e0e0e0;
+            color: var(--text-color);
+            animation: pulse 1s infinite;
+        }
+        body.dark-mode .typing-indicator {
+            background-color: #555;
+            color: #e0e0e0;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .chatbot-input-area {
+            display: flex;
+            padding: 1rem;
+            gap: 10px;
+        }
+
+        #chatbot-input {
+            flex-grow: 1;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+        body.dark-mode #chatbot-input {
+            background-color: #3e503e;
+        }
+
+
+        #chatbot-send-btn {
+            background-color: var(--primary-color);
+            border: none;
+            color: #fff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #chatbot-send-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        .chatbot-quick-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        .quick-option-button {
+            background-color: #e0e0e0;
+            border: 1px solid #ccc;
+            color: var(--text-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .quick-option-button:hover {
+            background-color: #d0d0d0;
+            border-color: var(--primary-color);
+        }
+
+        body.dark-mode .quick-option-button {
+            background-color: #4a634a;
+            border-color: #6d846d;
+            color: var(--text-color);
+        }
+        body.dark-mode .quick-option-button:hover {
+            background-color: #5d745e;
+        }
+
+        @media (max-width: 500px) {
+            .chatbot-window {
+                width: 90vw;
+                height: 80vh;
+                bottom: 80px;
+                right: 5vw;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML -->
+    <header class="header">
+        <h1 class="logo">Kwiatowe Inspiracje</h1>
+        <div class="header-controls">
+            <!-- Ikona do przełączania motywu -->
+            <i id="theme-toggle-btn" class="fas fa-moon theme-toggle"></i>
+            <!-- Ikona Hamburger menu -->
+            <i class="fas fa-bars hamburger"></i>
+        </div>
+        <nav class="nav">
+            <a href="#about" class="nav-item">O nas</a>
+            <a href="#gift-finder" class="nav-item">Twój bukiet</a>
+            <a href="#gallery" class="nav-item">Galeria</a>
+            <a href="#calendar" class="nav-item">Kalendarz</a>
+            <a href="#contact" class="nav-item">Kontakt</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- do poprawy bo gorzej byc nie moze kurwa -->
+<section id="hero" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1 id="typewriter-text">Witaj w Kwiatowe Inspiracje</h1>
+    <p>Odkryj piękno natury w naszych unikalnych bukietach.</p>
+    <div class="hero-buttons">
+      <button onclick="window.location.href='#gallery'" class="cta-button">Zobacz naszą ofertę</button>
+      <button onclick="window.location.href='#gift-finder'" class="cta-button">Znajdź idealny bukiet</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.kwartnik.pl/wp-content/uploads/2014/03/hd-spring-flowers-desktop-wallpaper-hd-desktop-wallpapers-free-to.jpg') no-repeat center center/cover;
+  z-index: -1;
+  filter: brightness(0.7); /* przyciemnia tło, żeby tekst był czytelny */
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-button {
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #a87d60;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #a87d60;
+  transform: scale(1.05);
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+}
+</style>
+
+
+        <section id="about" class="section">
+            <div class="section-content">
+                <h2 class="section-title">Nasz sekret to pasja</h2>
+                <p>W "Kwiatowych Inspiracjach" każdy kwiat ma swoją historię. Łączymy tradycję z nowoczesnością, aby tworzyć kompozycje, które mówią więcej niż tysiąc słów. Stawiamy na świeżość, jakość i indywidualne podejście do każdego klienta.</p>
+            </div>
+        </section>
+
+        <section id="gift-finder" class="section gift-finder">
+            <h2 class="section-title">Znajdź Idealny Bukiet</h2>
+            <div class="finder-controls" id="finder-buttons">
+                <button class="finder-button" data-occasion="urodziny">Urodziny</button>
+                <button class="finder-button" data-occasion="rocznica">Rocznica</button>
+                <button class="finder-button" data-occasion="podziekowanie">Podziękowanie</button>
+                <button class="finder-button" data-occasion="gratulacje">Gratulacje</button>
+                <button class="finder-button" data-occasion="przeprosiny">Przeprosiny</button>
+            </div>
+            <div id="finder-result" class="finder-result">
+                <img id="result-image" src="" alt="Proponowany bukiet">
+                <h3 id="result-title"></h3>
+                <p id="result-description"></p>
+                <button onclick="window.location.href='#contact'" class="cta-button">Zamów teraz</button>
+            </div>
+        </section>
+
+        <section id="gallery" class="section gallery-section">
+            <h2 class="section-title">Galeria</h2>
+            <div class="gallery-grid">
+                <!-- Zdjęcia zostaną wstrzyknięte przez JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sekcja z kalendarzem -->
+        <section id="calendar" class="section calendar-section">
+            <h2 class="section-title">Kalendarz okazji</h2>
+            <p class="section-content">Sprawdź nadchodzące okazje i zaplanuj idealny prezent kwiatowy z wyprzedzeniem.</p>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prevMonthBtn"><</button>
+                    <h3 id="currentMonthYear"></h3>
+                    <button id="nextMonthBtn">></button>
+                </div>
+                <div class="calendar-days-of-week">
+                    <span>Pn</span>
+                    <span>Wt</span>
+                    <span>Śr</span>
+                    <span>Cz</span>
+                    <span>Pt</span>
+                    <span>So</span>
+                    <span>Nd</span>
+                </div>
+                <div id="calendar-grid" class="calendar-grid">
+                    <!-- Dni zostaną wstrzyknięte przez JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- ZINTEGROWANA, NOWA SEKACJA KONTAKTOWA -->
+        <section id="contact" class="section contact-section">
+            <div class="section-content">
+                <h2 class="section-title">Skontaktuj się z nami</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info-wrapper">
+                    <h3>Znajdź nas</h3>
+                    <p>
+                        Jesteśmy do Twojej dyspozycji, aby pomóc Ci w wyborze idealnego bukietu lub odpowiedzieć na każde pytanie.
+                    </p>
+                    <div class="contact-details">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 1.257-.665 2.22-.962 2.75l-4.22 7.74a.75.75 0 01-1.127 0l-4.22-7.74c-.297-.53-.962-1.493-.962-2.75a7.5 7.5 0 1115 0z" />
+                            </svg>
+                            <span>ul. Kwiatowa 1, 00-000 Kwiatowo</span>
+                        </div>
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75a3 3 0 003 3h15a3 3 0 003-3v-3a3 3 0 00-3-3H5.25a3 3 0 00-3 3v3zM18 6v.75m-6 3.75h.008v.008H12v-.008zM12 15h.008v.008H12V15z" />
+                            </svg>
+                            <span>kontakt@kwiatoweinspiracje.pl</span>
+                        </div>
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75a3 3 0 003 3h15a3 3 0 003-3v-3a3 3 0 00-3-3H5.25a3 3 0 00-3 3v3zM18 6v.75m-6 3.75h.008v.008H12v-.008zM12 15h.008v.008H12V15z" />
+                            </svg>
+                            <span>+48 123 456 789</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <h3>Wyślij nam wiadomość</h3>
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Imię i Nazwisko:</label>
+                            <input type="text" id="name" name="name" placeholder="Twoje imię i nazwisko" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Adres E-mail:</label>
+                            <input type="email" id="email" name="email" placeholder="Twój adres e-mail" required>
+                        </div>
+                        <div class="form-group">
+                             <label for="subject">Temat wiadomości:</label>
+                             <select id="subject" name="subject" required>
+                                 <option value="" disabled selected>Wybierz temat...</option>
+                                 <option value="pytanie">Pytanie o ofertę</option>
+                                 <option value="wspolpraca">Współpraca/Media</option>
+                                 <option value="inne">Inna sprawa</option>
+                             </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Wiadomość:</label>
+                            <textarea id="message" name="message" placeholder="Treść Twojej wiadomości..." required></textarea>
+                        </div>
+                        <button type="submit" class="cta-button submit-button">Wyślij wiadomość</button>
+                    </form>
+                    <div id="form-message" class="form-message"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Czatbot Interaktywny (Bez AI) -->
+        <div id="chatbot-container" class="chatbot-container">
+            <div id="chatbot-toggle" class="chatbot-toggle">
+                <i class="fa-solid fa-message"></i>
+            </div>
+            <div id="chatbot-window" class="chatbot-window">
+                <div class="chatbot-header">
+                    <h4>Kwiatowy Doradca 🌸</h4>
+                    <i id="chatbot-close" class="fa-solid fa-xmark"></i>
+                </div>
+                <div id="chatbot-messages" class="chatbot-messages">
+                    <!-- Tutaj pojawią się wiadomości -->
+                </div>
+                <div id="chatbot-quick-options" class="chatbot-quick-options">
+                    <!-- Opcje szybkiego dostępu zostaną wstrzyknięte przez JS -->
+                </div>
+                <div class="chatbot-input-area">
+                    <input type="text" id="chatbot-input" placeholder="Wpisz wiadomość...">
+                    <button id="chatbot-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column about-us">
+                <h3 class="footer-logo">Kwiatowe Inspiracje
+  <span class="flower">🌸</span>
+  <span class="flower">🌼</span>
+  <span class="flower">🌺</span>
+</h3>
+
+<style>
+.footer-logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #f0f0e0;
+  position: relative;
+  display: inline-block;
+  margin: 40px;
+}
+
+.flower {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: floatFlowers 3s infinite;
+}
+
+.flower:nth-child(2) { animation-delay: 0.5s; }
+.flower:nth-child(3) { animation-delay: 1s; }
+
+@keyframes floatFlowers {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1) rotate(15deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.5) rotate(-15deg);
+  }
+}
+</style>
+
+                <p>Tworzymy niepowtarzalne kompozycje, które celebrują piękno natury. Od bukietów ślubnych po codzienne aranżacje – zawsze z pasją.</p>
+            </div>
+            <div class="footer-column quick-links">
+                <h4>Szybkie linki</h4>
+                <ul>
+                    <li><a href="#about">O nas</a></li>
+                    <li><a href="#gift-finder">Twój bukiet</a></li>
+                    <li><a href="#gallery">Galeria</a></li>
+                    <li><a href="#calendar">Kalendarz</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-column contact-info">
+                <h4>Kontakt</h4>
+                <p>📍 ul. Kwiatowa 1, 00-000 Kwiatowo</p>
+                <p>📞 +48 123 456 789</p>
+                <p>✉️ kontakt@kwiatoweinspiracje.pl</p>
+            </div>
+            <div class="footer-column social-media">
+                <h4>Obserwuj nas</h4>
+                <div class="social-links">
+                    <a href="https://www.facebook.com"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.pinterest.com"><i class="fa-brands fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+<div class="footer-bottom">
+    <p>&copy; 2024 Kwiatowe Inspiracje. Wszelkie prawa zastrzeżone.</p>
+    <p>Projekt i wykonanie: Igor Maciaszek</p>
+</div>
+    </footer>
+
+    <!-- Lightbox, domyślnie ukryty -->
+    <div id="lightbox" class="modal-overlay lightbox-overlay">
+        <div class="modal-content">
+            <span class="close-btn close-modal">×</span>
+            <img id="lightbox-image" src="" alt="" style="max-width: 100%; height: auto; border-radius: 8px;">
+            <p id="lightbox-caption" class="lightbox-caption" style="margin-top: 1rem;"></p>
+        </div>
+    </div>
+    
+    <!-- Modal dla kalendarza -->
+    <div id="calendar-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">×</span>
+            <h3 id="modal-title" class="modal-title"></h3>
+            <p id="modal-date" class="modal-date"></p>
+            <button id="addToCalendarBtn" class="cta-button">Dodaj do kalendarza</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- ZMIENNE GŁÓWNE I STAŁE ---
+
+            // Dynamiczne wstrzykiwanie zdjęć do galerii
+            const galleryGrid = document.querySelector('.gallery-grid');
+            const images = [
+                { url: 'https://images.unsplash.com/photo-1563240899-7f311c97a8e2?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', title: 'Bukiet Róż' },
+                { url: 'https://images.unsplash.com/photo-1582736149491-1191c96a4055?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', title: 'Kompozycja z lilii' },
+                { url: 'https://images.unsplash.com/photo-1629858602237-77042079075c?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', title: 'Kwiaty Polne' },
+                { url: 'https://images.unsplash.com/photo-1528643564972-870371ec29c0?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', title: 'Elegancja orchidei' },
+                { url: 'https://images.unsplash.com/photo-1601004812678-c0b96874e1d1?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', title: 'Słoneczne tulipany' },
+                { url: 'https://images.unsplash.com/photo-1544254848-d0ed844e13dc?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', title: 'Różana niespodzianka' }
+            ];
+
+            // Dane dla wyszukiwarki prezentów
+            const giftIdeas = {
+                urodziny: { 
+                    title: "Słoneczny Bukiet Urodzinowy", 
+                    description: "Wesoły bukiet z gerber, słoneczników i róż, idealny na celebrację! Pełen radości i optymizmu.", 
+                    image: "https://images.unsplash.com/photo-1536750019253-15747683c310?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                },
+                rocznica: { 
+                    title: "Klasyczna Kompozycja Romantyczna", 
+                    description: "Ponadczasowy bukiet z czerwonych róż (lub ulubionych kwiatów partnera/partnerki), symbolizujący głęboką miłość i szacunek.", 
+                    image: "https://images.unsplash.com/photo-1526011196144-88981f1816f1?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                },
+                podziekowanie: { 
+                    title: "Eleganckie Podziękowanie z Lilii", 
+                    description: "Delikatny bukiet z białych lub kremowych lilii i frezji. Subtelny sposób na wyrażenie wdzięczności.", 
+                    image: "https://images.unsplash.com/photo-1579734346808-16e53a3c2601?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                },
+                gratulacje: { 
+                    title: "Dynamiczna Kompozycja Tulipanów", 
+                    description: "Kolorowy, wertykalny bukiet z mocnymi akcentami, idealny do świętowania sukcesów i gratulacji.", 
+                    image: "https://images.unsplash.com/photo-1588667364684-2f22b826b6f7?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                },
+                przeprosiny: { 
+                    title: "Delikatność Białych Róż", 
+                    description: "Białe róże symbolizują nowy początek i czyste intencje. Skromny, ale znaczący gest.", 
+                    image: "https://images.unsplash.com/photo-1548175480-2a07204f0525?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                }
+            };
+            
+            // Dane dla kalendarza
+            const specialOccasions = [
+                { month: 0, day: 21, name: "Dzień Babci" }, 
+                { month: 1, day: 14, name: "Walentynki" },
+                { month: 2, day: 8, name: "Dzień Kobiet" }, 
+                { month: 4, day: 26, name: "Dzień Matki" }, 
+                { month: 5, day: 1, name: "Dzień Dziecka" }, 
+                { month: 8, day: 30, name: "Dzień Chłopaka" },
+                { month: 9, day: 25, name: "Dzień Nauczyciela" },
+                { month: 11, day: 24, name: "Wigilia" } 
+            ];
+            
+            let currentCalendarDate = new Date(); // Zmienna stanu dla kalendarza
+
+            // --- NOWA LOGIKA CHATBOTA (OPARTA NA JAVASCRIPT) ---
+            const chatbotToggle = document.getElementById('chatbot-toggle');
+            const chatbotWindow = document.getElementById('chatbot-window');
+            const chatbotCloseBtn = document.getElementById('chatbot-close');
+            const chatbotMessages = document.getElementById('chatbot-messages');
+            const chatbotInput = document.getElementById('chatbot-input');
+            const chatbotSendBtn = document.getElementById('chatbot-send-btn');
+            const chatbotQuickOptions = document.getElementById('chatbot-quick-options');
+
+            // Predefiniowane odpowiedzi
+            const responses = {
+                'start': "Witaj! Jestem Kwiatowym Doradcą. W czym mogę pomóc? Poniżej znajdziesz kilka szybkich opcji.",
+                'oferta': "Nasza oferta obejmuje szeroki wybór świeżych kwiatów, bukietów okazjonalnych i kompozycji artystycznych. Zachęcam do przejrzenia galerii!",
+                'dostawa': "Dostarczamy kwiaty na terenie całego miasta Kwiatowo i okolic. Koszt dostawy uzależniony jest od strefy. Możliwy jest także odbiór osobisty.",
+                'pielegnacja': "Aby kwiaty cięte zachowały świeżość jak najdłużej, pamiętaj o regularnej zmianie wody, przycinaniu łodyg i unikaniu bezpośredniego słońca oraz przeciągów. Woda powinna być chłodna.",
+                'roze': "Róże potrzebują świeżej wody w czystym wazonie. Pamiętaj, aby przycinać łodygi pod kątem 45 stopni i usuwać liście, które znajdują się pod lustrem wody. Unikaj pełnego słońca.",
+                'cennik': "Ceny naszych bukietów zaczynają się od 80 zł. Ostateczna cena zależy od rodzaju kwiatów, ich ilości i dodatków. Skontaktuj się z nami, aby ustalić szczegóły zamówienia.",
+                'godziny': "Jesteśmy otwarci od poniedziałku do piątku w godzinach 9:00 - 18:00 oraz w soboty od 10:00 - 14:00. W niedziele i święta jesteśmy zamknięci."
+            };
+
+            function getChatbotResponse(message) {
+                message = message.toLowerCase();
+                if (message.includes('oferta') || message.includes('kwiaty')) {
+                    return responses.oferta;
+                }
+                if (message.includes('dostawa') || message.includes('przywieźć')) {
+                    return responses.dostawa;
+                }
+                if (message.includes('pielęgnacja') || message.includes('dbać') || message.includes('świeżo')) {
+                    return responses.pielegnacja;
+                }
+                if (message.includes('róże')) {
+                    return responses.roze;
+                }
+                if (message.includes('cena') || message.includes('koszt') || message.includes('cennik')) {
+                    return responses.cennik;
+                }
+                if (message.includes('godziny') || message.includes('otwarcia')) {
+                    return responses.godziny;
+                }
+                return "Przepraszam, nie rozumiem pytania. Czy możesz spróbować zapytać inaczej lub wybrać jedną z szybkich opcji?";
+            }
+
+            function displayMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message', sender);
+                messageDiv.textContent = text;
+                chatbotMessages.appendChild(messageDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            function handleUserInput(message) {
+                if (!message.trim()) return;
+                displayMessage(message, 'user');
+                chatbotInput.value = "";
+                
+                const response = getChatbotResponse(message);
+
+                setTimeout(() => {
+                    displayMessage(response, 'bot');
+                }, 1000);
+            }
+
+            // Obsługa interfejsu chatbota
+            chatbotToggle.addEventListener('click', () => {
+                chatbotWindow.classList.toggle('open');
+            });
+
+            chatbotCloseBtn.addEventListener('click', () => {
+                chatbotWindow.classList.remove('open');
+            });
+
+            chatbotSendBtn.addEventListener('click', () => handleUserInput(chatbotInput.value));
+            chatbotInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleUserInput(chatbotInput.value);
+                }
+            });
+
+            // Inicjalizacja chatbota
+            function initializeChatbot() {
+                displayMessage(responses.start, 'bot');
+                const quickOptions = ["Jakie macie kwiaty?", "Jak dbać o róże?", "Ile kosztuje dostawa?", "Godziny otwarcia?"];
+                quickOptions.forEach(option => {
+                    const btn = document.createElement('button');
+                    btn.classList.add('quick-option-button');
+                    btn.textContent = option;
+                    btn.addEventListener('click', () => {
+                        handleUserInput(option);
+                    });
+                    chatbotQuickOptions.appendChild(btn);
+                });
+            }
+
+
+            // --- FUNKCJE OGÓLNE ---
+
+            // 1. Płynne przewijanie i aktywny link
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('.section, .hero');
+
+            function setActiveLink() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - document.querySelector('.header').offsetHeight - 50;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href').substring(1) === current) {
+                        a.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', setActiveLink);
+            
+            // 2. Efekt pisania na maszynie (Typewriter)
+            const typewriterTextElement = document.getElementById('typewriter-text');
+            const textToType = "";
+            let i = 0;
+
+            function typeWriter() {
+                if (i < textToType.length) {
+                    typewriterTextElement.innerHTML += textToType.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            typeWriter(); // Uruchomienie efektu
+
+            // 3. Przełączanie motywu (Dark Mode)
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const body = document.body;
+
+            themeToggleBtn.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                const isDarkMode = body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isDarkMode);
+                themeToggleBtn.classList.toggle('fa-sun', isDarkMode);
+                themeToggleBtn.classList.toggle('fa-moon', !isDarkMode);
+            });
+
+            // Sprawdzenie stanu motywu z localStorage
+            if (localStorage.getItem('darkMode') === 'true') {
+                body.classList.add('dark-mode');
+                themeToggleBtn.classList.add('fa-sun');
+                themeToggleBtn.classList.remove('fa-moon');
+            } else {
+                 themeToggleBtn.classList.add('fa-moon');
+                 themeToggleBtn.classList.remove('fa-sun');
+            }
+
+            // 4. Hamburger menu dla mobilnych
+            const hamburger = document.querySelector('.hamburger');
+            const nav = document.querySelector('.nav');
+            hamburger.addEventListener('click', () => {
+                nav.classList.toggle('active');
+            });
+            // Dodaj media query dla responsywności menu, które ukryje menu
+            // a pokaże hamburgera na małych ekranach.
+            const style = document.createElement('style');
+            style.textContent = `
+                @media (max-width: 768px) {
+                    .nav {
+                        display: none;
+                        flex-direction: column;
+                        position: absolute;
+                        top: 100%;
+                        right: 5%;
+                        background: var(--header-scroll-bg);
+                        width: 90%;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                        padding: 1rem;
+                    }
+                    .nav.active {
+                        display: flex;
+                    }
+                    .nav a {
+                        margin: 0.5rem 0;
+                        text-align: center;
+                    }
+                    .hamburger {
+                        display: block;
+                        font-size: 1.5rem;
+                        color: var(--primary-color);
+                        cursor: pointer;
+                        margin-left: 1.5rem;
+                    }
+                    .header-controls {
+                        display: flex;
+                        align-items: center;
+                    }
+                }
+                @media (min-width: 769px) {
+                    .hamburger {
+                        display: none;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+
+            // --- SEKCJA GALERIA (LIGHTBOX) ---
+
+            function renderGallery() {
+                galleryGrid.innerHTML = '';
+                images.forEach(image => {
+                    const item = document.createElement('div');
+                    item.classList.add('gallery-item');
+                    item.innerHTML = `
+                        <img src="${image.url}" alt="${image.title}" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>${image.title}</h4>
+                            <p>Kliknij, aby powiększyć</p>
+                        </div>
+                    `;
+                    item.addEventListener('click', () => openLightbox(image.url, image.title));
+                    galleryGrid.appendChild(item);
+                });
+            }
+
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const closeLightboxBtn = lightbox.querySelector('.close-btn');
+
+            function openLightbox(url, caption) {
+                lightboxImage.src = url;
+                lightboxCaption.textContent = caption;
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Zablokuj scroll
+            }
+
+            function closeLightbox() {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+
+            closeLightboxBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target.classList.contains('lightbox-overlay')) {
+                    closeLightbox();
+                }
+            });
+
+
+            // --- SEKCJA WYSZUKIWARKI PREZENTÓW ---
+
+            const finderButtons = document.querySelectorAll('.finder-button');
+            const finderResult = document.getElementById('finder-result');
+            const resultImage = document.getElementById('result-image');
+            const resultTitle = document.getElementById('result-title');
+            const resultDescription = document.getElementById('result-description');
+
+            finderButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const occasion = button.dataset.occasion;
+
+                    // Usuń klasę 'active' ze wszystkich przycisków
+                    finderButtons.forEach(btn => btn.classList.remove('active'));
+                    // Dodaj klasę 'active' do klikniętego przycisku
+                    button.classList.add('active');
+
+                    // Wstrzyknij dane
+                    const idea = giftIdeas[occasion];
+                    resultImage.src = idea.image;
+                    resultTitle.textContent = idea.title;
+                    resultDescription.innerHTML = `${idea.description} <br><br> (Przykładowa propozycja. Możemy stworzyć bukiet na Twoje indywidualne życzenie!)`;
+                    
+                    // Pokaż wynik z animacją
+                    finderResult.classList.remove('show');
+                    setTimeout(() => {
+                        finderResult.classList.add('show');
+                    }, 50); // Krótkie opóźnienie dla restartu animacji
+                    
+                    // Przewiń do sekcji z wynikiem (opcjonalnie)
+                    finderResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+
+            // --- SEKCJA KALENDARZ OKAZJI ---
+
+            const monthNames = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec",
+                                "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"];
+            const currentMonthYearDisplay = document.getElementById('currentMonthYear');
+            const calendarGrid = document.getElementById('calendar-grid');
+            const prevMonthBtn = document.getElementById('prevMonthBtn');
+            const nextMonthBtn = document.getElementById('nextMonthBtn');
+            const calendarModal = document.getElementById('calendar-modal');
+            const closeModalBtns = document.querySelectorAll('.close-modal');
+
+            function renderCalendar() {
+                calendarGrid.innerHTML = '';
+                
+                const year = currentCalendarDate.getFullYear();
+                const month = currentCalendarDate.getMonth();
+                
+                currentMonthYearDisplay.textContent = `${monthNames[month]} ${year}`;
+                
+                const firstDayOfMonth = new Date(year, month, 1).getDay();
+                // Poprawka: 0=Nd, 1=Pn... Zrób 1=Pn, 7=Nd
+                const startDay = (firstDayOfMonth === 0 ? 6 : firstDayOfMonth - 1); 
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const today = new Date();
+
+                // Dni puste (wypełnienie na początku)
+                for (let i = 0; i < startDay; i++) {
+                    const emptyDay = document.createElement('div');
+                    emptyDay.classList.add('calendar-day', 'empty-day');
+                    calendarGrid.appendChild(emptyDay);
+                }
+
+                // Dni miesiąca
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const date = new Date(year, month, day);
+                    const dayOfWeek = date.getDay(); // 0=Nd, 1=Pn...
+                    
+                    const dayDiv = document.createElement('div');
+                    dayDiv.classList.add('calendar-day');
+
+                    // Klasy dla weekendu
+                    if (dayOfWeek === 0 || dayOfWeek === 6) { // Niedziela lub Sobota
+                        dayDiv.classList.add('weekend');
+                    }
+
+                    // Klasa dla dzisiejszego dnia
+                    if (date.toDateString() === today.toDateString()) {
+                        dayDiv.classList.add('today');
+                    }
+                    
+                    let occasionLabel = '';
+                    let occasionData = specialOccasions.find(o => o.month === month && o.day === day);
+                    
+                    if (occasionData) {
+                        dayDiv.classList.add('special-occasion');
+                        occasionLabel = `<span class="occasion-label">${occasionData.name}</span>`;
+                        dayDiv.dataset.occasionName = occasionData.name;
+                        dayDiv.dataset.date = `${day}.${month + 1}.${year}`;
+                        
+                        dayDiv.addEventListener('click', () => openCalendarModal(occasionData.name, `${day} ${monthNames[month]} ${year}`));
+                    } else {
+                         // Dla pustych dni, dodaj tylko datę, ale wciąż klikalne
+                         dayDiv.addEventListener('click', () => {
+                             // openCalendarModal(`Brak ważnej okazji`, `${day} ${monthNames[month]} ${year}`);
+                         });
+                    }
+
+                    dayDiv.innerHTML = `
+                        <span class="day-number">${day}</span>
+                        ${occasionLabel}
+                    `;
+                    
+                    calendarGrid.appendChild(dayDiv);
+                }
+            }
+            
+            // Logika Modalu Kalendarza
+            function openCalendarModal(title, dateStr) {
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('modal-date').textContent = `Data: ${dateStr}`;
+                calendarModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+            
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    calendarModal.style.display = 'none';
+                    document.body.style.overflow = '';
+                });
+            });
+
+            prevMonthBtn.addEventListener('click', () => {
+                currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+                renderCalendar();
+            });
+
+            nextMonthBtn.addEventListener('click', () => {
+                currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+                renderCalendar();
+            });
+
+
+            // --- SEKCJA KONTAKT ---
+
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Symulacja wysyłania formularza
+                formMessage.classList.remove('success', 'error');
+                formMessage.textContent = 'Wysyłanie...';
+
+                setTimeout(() => {
+                    const name = document.getElementById('name').value;
+                    formMessage.textContent = `Dziękujemy, ${name}! Twoja wiadomość została wysłana. Odpowiemy wkrótce.`;
+                    formMessage.classList.add('success');
+                    contactForm.reset();
+                }, 1500); // Symulacja opóźnienia
+            });
+
+
+            // --- INICJALIZACJA STRONY ---
+            renderGallery();
+            renderCalendar();
+            initializeChatbot();
+        });
+    </script>
+    <script>
+  // Blokada kliknięcia prawym przyciskiem
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+  });
+
+  // Blokada skrótów klawiszowych (np. F12, Ctrl+Shift+I, Ctrl+U)
+  document.addEventListener('keydown', function (e) {
+    // F12
+    if (e.key === 'F12') {
+      e.preventDefault();
+    }
+
+    // Ctrl+Shift+I lub Ctrl+Shift+J lub Ctrl+U
+    if ((e.ctrlKey && e.shiftKey && ['I', 'J'].includes(e.key.toUpperCase())) || 
+        (e.ctrlKey && e.key.toUpperCase() === 'U')) {
+      e.preventDefault();
+    }
+  });
+</script>
+</body>
+</html>

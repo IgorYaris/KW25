@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreator Bukietu - Cennik - Kwiatowe Inspiracje</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" xintegrity="sha512-ieoM8zV9Lq48QjU3oO2sFv70H3tA4J58b1QJm+I6TzF5fT5zHqB1pS7Zp0q5B6J4dC2O2a4lA+w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --primary-color: #5d6d5d;
+            --secondary-color: #f0f0e0;
+            --text-color: #333;
+            --accent-color: #a87d60;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --header-scroll-bg: rgba(255, 255, 255, 0.9);
+            --builder-bg: #fff;
+            --builder-border: #e0e0e0;
+            --preview-shadow: 0 10px 30px rgba(93, 109, 93, 0.15);
+            --footer-bg: var(--secondary-color);
+            --footer-text: var(--text-color);
+            --footer-links: var(--primary-color);
+            --footer-text-p: rgba(51, 51, 51, 0.7);
+            --footer-text-bottom: rgba(51, 51, 51, 0.5);
+        }
+
+        body.dark-mode {
+            --primary-color: #a8b9a8;
+            --secondary-color: #2c3e2e;
+            --text-color: #e0e0e0;
+            --accent-color: #d1a986;
+            --header-bg: rgba(44, 62, 46, 0.8);
+            --header-scroll-bg: rgba(44, 62, 46, 0.9);
+            background-color: #1e2a1e;
+            --builder-bg: #334a34;
+            --builder-border: #4a634a;
+            --preview-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --footer-bg: var(--builder-bg);
+            --footer-text: var(--text-color);
+            --footer-links: var(--primary-color);
+            --footer-text-p: rgba(224, 224, 224, 0.7);
+            --footer-text-bottom: rgba(224, 224, 224, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+            line-height: 1.6;
+            transition: background-color 0.5s ease;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            background: var(--header-bg);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .nav {
+            display: flex;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-left: 2rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .main-content {
+            padding-top: 100px;
+        }
+        
+        .section {
+            padding: 6rem 5%;
+            text-align: center;
+            background-color: var(--secondary-color);
+            transition: background-color 0.5s ease;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        /* --- Style dla Kreatora Bukietu (Flower Builder) --- */
+
+        .bouquet-builder {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        .builder-controls {
+            padding: 2rem;
+            border-radius: 15px;
+            background-color: var(--builder-bg);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--builder-border);
+            transition: background-color 0.5s ease, border-color 0.5s ease;
+        }
+        
+        .control-group {
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--builder-border);
+            padding-bottom: 1.5rem;
+        }
+        
+        .control-group:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .control-group h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .option-button {
+            padding: 0.7rem 1.2rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            background-color: transparent;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .option-button:hover {
+            background-color: rgba(93, 109, 93, 0.1);
+        }
+        
+        .option-button.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Sekcja Ilości i Input Range */
+        .flower-count-control {
+            display: grid;
+            grid-template-columns: 1fr 100px;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .flower-count-control label {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .flower-count-control input[type="number"] {
+            padding: 0.5rem;
+            border: 1px solid var(--builder-border);
+            border-radius: 8px;
+            text-align: center;
+            width: 100%;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            transition: background-color 0.3s;
+        }
+
+        .flower-count-control input[type="range"] {
+            width: 100%;
+            margin-top: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            background: var(--primary-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .flower-count-control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: grab;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+            border: 2px solid #fff;
+        }
+        
+        body.dark-mode .flower-count-control input[type="range"]::-webkit-slider-thumb {
+            border: 2px solid #1e2a1e;
+        }
+
+        /* --- STYLY DLA PODSUMOWANIA CENY --- */
+        
+        .summary-details {
+            margin-top: 3rem;
+            padding: 2rem;
+            border-radius: 10px;
+            background-color: var(--secondary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        body.dark-mode .summary-details {
+            background-color: #2c3e2e;
+            border: 2px solid var(--primary-color);
+        }
+
+        .summary-details h4 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 1px dashed var(--builder-border);
+            padding-bottom: 1rem;
+        }
+
+        #summary-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+            font-size: 1.0rem;
+            color: var(--text-color);
+        }
+        
+        #summary-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+        }
+
+        #summary-list li span {
+            font-weight: 600;
+        }
+        
+        .total-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            padding-top: 1rem;
+            border-top: 2px solid var(--accent-color);
+        }
+        
+        .total-price span {
+            font-size: 1.2rem;
+            font-family: var(--font-body);
+            color: var(--text-color);
+        }
+        
+        /* Styl dla ikon przełączania motywu */
+        .theme-toggle {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            margin-right: 1.5rem;
+            transition: color 0.3s;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .reset-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-top: 2rem;
+            border: none;
+            border-radius: 20px;
+            background-color: var(--accent-color);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .reset-button:hover {
+            background-color: #c4997b;
+            transform: translateY(-2px);
+        }
+
+        /* --- STYLY DLA STOPKI --- */
+        .footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 40px 20px;
+            border-top: 5px solid var(--accent-color);
+            font-family: var(--font-body);
+            transition: background-color 0.5s ease;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin: 15px;
+        }
+
+        .footer-column h3, .footer-column h4 {
+            color: var(--footer-links);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--font-heading);
+        }
+
+        .footer-column p {
+            font-size: 0.9em;
+            line-height: 1.6;
+            color: var(--footer-text-p);
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: var(--footer-links);
+            font-size: 1em;
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+
+        .footer-column a:hover,
+        .footer-column a:focus {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.8em;
+            color: var(--footer-text-bottom);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1 class="logo">Kwiatowe Inspiracje</h1>
+        <div class="header-controls">
+            <i id="theme-toggle-btn" class="fas fa-moon theme-toggle"></i>
+            <i class="fas fa-bars hamburger"></i>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-item">Strona Główna</a>
+            <a href="cennik.html" class="nav-item active">Twój Bukiet</a>
+            <a href="index.html#gallery" class="nav-item">Galeria</a>
+            <a href="index.html#contact" class="nav-item">Kontakt</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section id="bouquet-builder" class="section">
+            <h2 class="section-title">✨ Kreator Bukietu i Podsumowanie Ceny ✨</h2>
+            
+            <div class="bouquet-builder">
+                
+                <div class="builder-controls">
+                    
+                    <div class="control-group" data-group="flower-type">
+                        <h3>1. Wybierz Główne Kwiaty (Cena/sztuka)</h3>
+                        <div class="options-grid">
+                            <button class="option-button" data-value="Róże" data-price="5.50">Róże 🌹 (5.50 PLN)</button>
+                            <button class="option-button" data-value="Tulipany" data-price="4.00">Tulipany 🌷 (4.00 PLN)</button>
+                            <button class="option-button" data-value="Piwonie" data-price="7.00">Piwonie 🌸 (7.00 PLN)</button>
+                            <button class="option-button" data-value="Frezje" data-price="3.50">Frezje (3.50 PLN)</button>
+                            <button class="option-button" data-value="Lilie" data-price="6.00">Lilie (6.00 PLN)</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group" data-group="flower-count">
+                        <h3>2. Ilość Kwiatów</h3>
+                        <p class="count-info">Minimalna ilość: <span id="min-count">5</span>. Maksymalna ilość: <span id="max-count">50</span>.</p>
+                        <div class="flower-count-control">
+                            <label for="flower-quantity">Liczba sztuk (min 5):</label>
+                            <input type="number" id="flower-quantity" min="5" max="50" value="15">
+                        </div>
+                        <input type="range" id="flower-quantity-range" min="5" max="50" value="15">
+                    </div>
+                    
+                    <div class="control-group" data-group="extras">
+                        <h3>3. Dodatki (Wypełnienie/Zielone)</h3>
+                        <div class="options-grid" data-multi-select="true">
+                            <button class="option-button" data-value="Eukaliptus" data-price="15.00">Eukaliptus (15.00 PLN)</button>
+                            <button class="option-button" data-value="Gipsówka" data-price="10.00">Gipsówka (10.00 PLN)</button>
+                            <button class="option-button" data-value="Bluszcz" data-price="8.00">Bluszcz (8.00 PLN)</button>
+                            <button class="option-button" data-value="Paproć" data-price="12.00">Paproć (12.00 PLN)</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group" data-group="packaging">
+                        <h3>4. Ozdobne Opakowanie</h3>
+                        <div class="options-grid">
+                            <button class="option-button" data-value="Papier" data-price="10.00">Papier Kraft (10.00 PLN)</button>
+                            <button class="option-button" data-value="Wstążka" data-price="5.00">Satynowa Wstążka (5.00 PLN)</button>
+                            <button class="option-button" data-value="Celofan" data-price="7.00">Celofan (7.00 PLN)</button>
+                            <button class="option-button" data-value="Brak" data-price="0.00">Brak (0.00 PLN)</button>
+                        </div>
+                    </div>
+
+                    <button class="reset-button" id="reset-builder-btn">Zacznij od nowa</button>
+                </div>
+
+                <div class="summary-details">
+                    <h4>Podsumowanie Twojego Bukietu 💐</h4>
+                    <ul id="summary-list">
+                        <li><span>Rodzaj kwiatów:</span> <span id="summary-flowers"></span></li>
+                        <li><span>Ilość sztuk:</span> <span id="summary-count"></span></li>
+                        <li><span>Dodatki:</span> <span id="summary-extras"></span></li>
+                        <li><span>Opakowanie:</span> <span id="summary-packaging"></span></li>
+                    </ul>
+                    <div class="total-price">
+                        <span>Całkowita Cena:</span>
+                        <span id="total-price-value">0.00 PLN</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Kwiatowe Inspiracje</h3>
+                <p>Tworzymy niepowtarzalne kompozycje, które mówią więcej niż tysiąc słów. Odkryj piękno kwiatów z nami.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Szybkie Linki</h4>
+                <ul>
+                    <li><a href="index.html">Strona Główna</a></li>
+                    <li><a href="cennik.html">Kreator Bukietu</a></li>
+                    <li><a href="index.html#gallery">Galeria</a></li>
+                    <li><a href="index.html#contact">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Dane Kontaktowe</h4>
+                <p>
+                    ul. Kwitnąca 15<br>
+                    00-001 Warszawa<br>
+                    <a href="tel:+48123456789">+48 123 456 789</a><br>
+                    <a href="mailto:info@kwiatoweinspiracje.pl">info@kwiatoweinspiracje.pl</a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Kwiatowe Inspiracje. Wszelkie prawa zastrzeżone.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleButton = document.getElementById('theme-toggle-btn');
+            const body = document.body;
+            const resetButton = document.getElementById('reset-builder-btn');
+            
+            themeToggleButton.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                if (body.classList.contains('dark-mode')) {
+                    themeToggleButton.classList.remove('fa-moon');
+                    themeToggleButton.classList.add('fa-sun');
+                } else {
+                    themeToggleButton.classList.remove('fa-sun');
+                    themeToggleButton.classList.add('fa-moon');
+                }
+            });
+
+            // Logika dla kreatora bukietów
+            const builderControls = document.querySelector('.bouquet-builder');
+            const quantityInput = document.getElementById('flower-quantity');
+            const quantityRange = document.getElementById('flower-quantity-range');
+            
+            const state = {
+                flowerType: null,
+                flowerPrice: 0,
+                flowerQuantity: 15,
+                extras: [],
+                extrasPrice: 0,
+                packaging: 'Brak',
+                packagingPrice: 0
+            };
+
+            const updateSummary = () => {
+                const flowerCost = state.flowerPrice * state.flowerQuantity;
+                const total = flowerCost + state.extrasPrice + state.packagingPrice;
+                
+                const summaryFlowers = document.getElementById('summary-flowers');
+                const summaryCount = document.getElementById('summary-count');
+                const summaryExtras = document.getElementById('summary-extras');
+                const summaryPackaging = document.getElementById('summary-packaging');
+                const totalPriceElement = document.getElementById('total-price-value');
+                
+                summaryFlowers.textContent = state.flowerType || 'Nie wybrano';
+                summaryCount.textContent = state.flowerQuantity;
+                summaryExtras.textContent = state.extras.length > 0 ? state.extras.join(', ') : 'Brak';
+                summaryPackaging.textContent = state.packaging;
+                totalPriceElement.textContent = `${total.toFixed(2)} PLN`;
+            };
+
+            const handleOptionClick = (event) => {
+                const button = event.target;
+                const group = button.closest('.control-group');
+                const groupName = group.dataset.group;
+                const isMultiSelect = group.dataset.multiSelect === 'true';
+
+                if (isMultiSelect) {
+                    button.classList.toggle('active');
+                    const activeExtrasButtons = document.querySelectorAll('[data-group="extras"] .option-button.active');
+                    state.extras = Array.from(activeExtrasButtons).map(btn => btn.dataset.value);
+                    state.extrasPrice = Array.from(activeExtrasButtons).reduce((sum, btn) => sum + parseFloat(btn.dataset.price), 0);
+                } else {
+                    const activeButtons = group.querySelectorAll('.option-button.active');
+                    activeButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    if (groupName === 'flower-type') {
+                        state.flowerType = button.dataset.value;
+                        state.flowerPrice = parseFloat(button.dataset.price);
+                    } else if (groupName === 'packaging') {
+                        state.packaging = button.dataset.value;
+                        state.packagingPrice = parseFloat(button.dataset.price);
+                    }
+                }
+                updateSummary();
+            };
+
+            const handleQuantityChange = (event) => {
+                const value = parseInt(event.target.value, 10);
+                if (!isNaN(value)) {
+                    quantityInput.value = value;
+                    quantityRange.value = value;
+                    state.flowerQuantity = value;
+                }
+                updateSummary();
+            };
+
+            const resetBuilder = () => {
+                state.flowerType = null;
+                state.flowerPrice = 0;
+                state.flowerQuantity = 15;
+                state.extras = [];
+                state.extrasPrice = 0;
+                state.packaging = 'Brak';
+                state.packagingPrice = 0;
+
+                const allButtons = document.querySelectorAll('.option-button');
+                allButtons.forEach(btn => btn.classList.remove('active'));
+
+                quantityInput.value = 15;
+                quantityRange.value = 15;
+
+                const defaultFlowerButton = document.querySelector('[data-group="flower-type"] [data-value="Róże"]');
+                const defaultPackagingButton = document.querySelector('[data-group="packaging"] [data-value="Brak"]');
+                if (defaultFlowerButton) defaultFlowerButton.click();
+                if (defaultPackagingButton) defaultPackagingButton.click();
+                updateSummary();
+            };
+
+            builderControls.addEventListener('click', (event) => {
+                if (event.target.classList.contains('option-button')) {
+                    handleOptionClick(event);
+                }
+            });
+
+            quantityInput.addEventListener('input', handleQuantityChange);
+            quantityRange.addEventListener('input', handleQuantityChange);
+            resetButton.addEventListener('click', resetBuilder);
+
+            const defaultFlowerButton = document.querySelector('[data-group="flower-type"] [data-value="Róże"]');
+            const defaultPackagingButton = document.querySelector('[data-group="packaging"] [data-value="Brak"]');
+            
+            if (defaultFlowerButton) defaultFlowerButton.click();
+            if (defaultPackagingButton) defaultPackagingButton.click();
+            updateSummary();
+        });
+    </script>
+</body>
+</html>
